@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт: головний екран Canva (навчальна робота)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14121f;--purple:#7d2ae8;--lilac:#f4ecff;--gray:#5f5b73}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans',system-ui,sans-serif;background:#fefeff;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;min-height:900px;overflow:hidden;
+  background:linear-gradient(180deg,#7933f4 0%,#6633f2 20%,#5338ee 30%,#4561d5 40%,#458bbe 50%,#5db2c3 60%,#8dd5e4 70%,#bbe7f6 80%,#e4eafc 90%,#fefeff 100%)}
+header{display:flex;align-items:center;gap:30px;padding:17px 48px;color:#fff}
+header .logo img{height:36px;display:block}
+header nav{display:flex;gap:30px;margin-left:92px;font-size:15px;font-weight:500}
+header nav a:hover{opacity:.8}
+header .actions{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500}
+.btn-sm{background:#fff;color:var(--purple);border-radius:6px;padding:11px 22px;font-weight:600;transition:background .2s,box-shadow .2s}
+.btn-sm:hover{background:var(--lilac);color:#5b21c9;box-shadow:0 6px 16px rgba(80,40,200,.35)}
+h1{margin-top:54px;text-align:center;color:#fff;font-weight:600;font-size:clamp(40px,5.3vw,76px);line-height:1.1;padding:0 20px}
+.sub{margin-top:18px;text-align:center;color:#fff;opacity:.92;font-size:22px;padding:0 20px}
+.cta{margin-top:30px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;border-radius:8px;font-weight:700;font-size:18px;position:relative;overflow:hidden;transition:background .2s,box-shadow .2s,color .2s}
+.btn.primary{width:236px;background:#fff;color:var(--purple);box-shadow:0 6px 22px rgba(102,51,230,.45)}
+.btn.primary:hover{background:var(--lilac);color:#5b21c9;box-shadow:0 10px 30px rgba(102,51,230,.65)}
+.btn.primary::after{content:"";position:absolute;top:0;left:-130px;width:110px;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(154,92,240,.55),transparent);animation:shine 5.4s ease-in-out infinite}
+@keyframes shine{0%,28%{left:-130px}45%,100%{left:260px}}
+.btn.dark{width:180px;background:var(--ink);color:#fff;font-weight:600}
+.btn.dark:hover{background:#2e2850;box-shadow:0 8px 22px rgba(46,40,80,.4)}
+
+/* marquee */
+.marquee{margin-top:56px;height:640px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.track{display:flex;align-items:center;width:max-content;height:330px;animation:scroll 70s linear infinite}
+.track:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.item{position:relative;margin-right:40px;flex:none;text-align:center}
+.item .shot{border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(40,20,120,.28);transition:transform .25s ease,box-shadow .25s ease;background:#fff}
+.item .shot img{display:block;width:100%;height:auto}
+.item .cap{margin-top:16px;font-size:16px;font-weight:500;transition:transform .25s}
+.item:hover .shot{transform:translateY(-8px) scale(1.08);box-shadow:0 20px 44px rgba(60,30,160,.4)}
+.item:hover .cap{transform:translateY(6px)}
+.pop{position:absolute;left:50%;top:calc(100% + 18px);width:300px;margin-left:-150px;background:#fff;border-radius:18px;padding:16px 18px 16px;
+  text-align:left;box-shadow:0 14px 34px rgba(60,30,160,.35);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .2s,transform .2s;z-index:5}
+.pop::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff}
+.item:hover .pop{opacity:1;pointer-events:auto;transform:none}
+.pop h3{font-size:15px;font-weight:600;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#efe6fd;color:#5b21c9;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.pop a{display:block;margin-top:14px;padding-top:12px;border-top:1px solid #e6e3ee;color:var(--purple);font-weight:700;font-size:14px}
+
+/* number cards */
+.ncard{position:relative;width:268px;height:304px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(205,232,248,.8));box-shadow:0 12px 32px rgba(40,20,120,.25);overflow:hidden;text-align:center}
+.ncard .num{margin-top:24px;font-size:44px;font-weight:700;line-height:1.1}
+.ncard .lbl{font-size:15px;font-weight:500;color:#2a2740}
+.globe{position:absolute;left:58px;top:128px;width:152px;height:152px;object-fit:contain}
+.avs{position:absolute;left:84px;top:200px;display:flex}
+.avs img,.avs b{width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-right:-2px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.avs b{background:var(--purple);color:#fff;font-size:20px;display:grid;place-items:center;margin:0}
+.tiles{position:absolute;left:0;right:0;top:112px;bottom:0;overflow:hidden}
+.tiles div{position:absolute;width:82px}
+.tiles img{display:block;width:82px;border-radius:8px;margin-bottom:6px;box-shadow:0 2px 6px rgba(0,0,0,.16);object-fit:cover}
+.note{padding:28px 20px 40px;text-align:center;font-size:13px;color:var(--gray)}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.btn.primary::after{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="logo" href="#"><img src="img/logo.svg" alt="Canva"></a>
+    <nav><a href="#">Дизайн</a><a href="#">Продукт</a><a href="#">Тарифи</a><a href="#">Бізнес</a><a href="#">Освіта</a><a href="#">Допомога</a></nav>
+    <div class="actions"><a href="#">Увійти</a><a class="btn-sm" href="#">Зареєструватися</a></div>
+  </header>
+  <h1>Що ви створите сьогодні?</h1>
+  <p class="sub">Від шаблону до готового дизайну за кілька хвилин.</p>
+  <div class="cta"><a class="btn primary" href="#">Почати безкоштовно</a><a class="btn dark" href="#">Для бізнесу</a></div>
+
+  <div class="marquee"><div class="track" id="track">
+
+    <article class="item" style="width:260px"><div class="shot"><img src="img/tpl.jpg" alt=""></div><p class="cap">Шаблони для будь-якої задачі</p>
+      <div class="pop"><h3>Що можна створити</h3><div class="chips"><span>Презентації</span><span>Соцмережі</span><span>Документи</span><span>Таблиці</span><span>Дошки</span><span>PDF-редактор</span></div><a href="#">Усі шаблони →</a></div></article>
+
+    <article class="item" style="width:260px"><div class="shot"><img src="img/bg.jpg" alt=""></div><p class="cap">Фото та ШІ-інструменти</p>
+      <div class="pop"><h3>Інструменти для фото та ШІ</h3><div class="chips"><span>Видалення фону</span><span>Покращення зображення</span><span>ШІ-фоторедактор</span><span>Генератор фону</span><span>Прибрати зайве</span><span>Фільтри й ефекти</span></div><a href="#">Усі інструменти для фото →</a></div></article>
+
+    <article class="item"><div class="ncard"><div class="num">220M+</div><div class="lbl">користувачів щомісяця</div>
+      <img class="globe" src="img/globe.png" alt="" style="filter:invert(1) brightness(.25) opacity(.55)">
+      <div class="avs"><img src="img/face1.jpg" alt=""><img src="img/face2.jpg" alt=""><img src="img/face3.jpg" alt=""><img src="img/face4.jpg" alt=""><img src="img/face5.jpg" alt=""><b>+</b></div></div></article>
+
+    <article class="item" style="width:250px"><div class="shot"><img src="img/vid.jpg" alt=""></div><p class="cap">Відео та монтаж</p>
+      <div class="pop"><h3>Відео та звук</h3><div class="chips"><span>Відеоредактор</span><span>Обрізання відео</span><span>Запис відео</span><span>ШІ-відео</span><span>Озвучення тексту</span><span>ШІ-музика</span></div><a href="#">Усі інструменти для відео →</a></div></article>
+
+    <article class="item" style="width:250px"><div class="shot"><img src="img/brand.jpg" alt=""></div><p class="cap">Логотипи та бренд</p>
+      <div class="pop"><h3>Логотипи та бренд</h3><div class="chips"><span>Логотипи</span><span>Керування брендом</span><span>Брендові шаблони</span><span>Макети</span><span>Зміна розміру</span></div><a href="#">Усі інструменти для бренду →</a></div></article>
+
+    <article class="item"><div class="ncard"><div class="num">30B+</div><div class="lbl">створених дизайнів</div>
+      <div class="tiles">
+        <div style="left:-22px;top:0"><img src="img/tile1.jpg" style="height:82px"><img src="img/tile7.jpg" style="height:82px"><img src="img/tile9.jpg" style="height:82px"></div>
+        <div style="left:66px;top:-30px"><img src="img/tile5.jpg" style="height:112px"><img src="img/tile2.jpg" style="height:82px"><img src="img/tile8.jpg" style="height:82px"></div>
+        <div style="left:154px;top:-10px"><img src="img/tile3.jpg" style="height:82px"><img src="img/tile11.jpg" style="height:82px"><img src="img/tile12.jpg" style="height:82px"></div>
+        <div style="left:242px;top:-48px"><img src="img/tile6.jpg" style="height:112px"><img src="img/tile4.jpg" style="height:82px"><img src="img/tile10.jpg" style="height:82px"></div>
+      </div></div></article>
+
+    <article class="item" style="width:230px"><div class="shot"><img src="img/flyer.jpg" alt=""></div><p class="cap">Друк і афіші</p>
+      <div class="pop"><h3>Що можна надрукувати</h3><div class="chips"><span>Візитки</span><span>Запрошення</span><span>Флаєри</span><span>Брошури</span><span>Футболки</span><span>Кружки</span><span>Наліпки</span><span>Плакати</span></div><a href="#">Усі товари для друку →</a></div></article>
+
+    <article class="item" style="width:250px"><div class="shot"><img src="img/web.jpg" alt=""></div><p class="cap">Сайти</p>
+      <div class="pop"><h3>Сайти та документи</h3><div class="chips"><span>Сайти</span><span>Документи</span><span>Таблиці</span><span>PDF-редактор</span><span>Canva Code</span></div><a href="#">Усі інструменти для сайтів →</a></div></article>
+
+  </div></div>
+</section>
+<p class="note">Навчальний концепт гіпотези для головного екрана Canva. Логотип, скріншоти й цифри (220M+, 30B+) належать Canva; фото людей і шаблони взято з бібліотек Magnific/Freepik та сервісу Canva. Це не офіційна сторінка Canva.</p>
+<script>
+const t=document.getElementById('track');
+[...t.children].forEach(c=>t.appendChild(c.cloneNode(true)));
+</script>
+</body>
+</html>
