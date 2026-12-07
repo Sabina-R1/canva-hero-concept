@@ -58,32 +58,22 @@ h1{margin-top:54px;text-align:center;color:#fff;font-weight:600;font-size:clamp(
 .pop a{display:block;margin-top:14px;padding-top:12px;border-top:1px solid #e6e3ee;color:var(--purple);font-weight:700;font-size:14px}
 
 /* number cards */
-.ncard{position:relative;width:268px;height:304px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(205,232,248,.8));box-shadow:0 12px 32px rgba(40,20,120,.25);overflow:hidden;text-align:center}
-.ncard .num{margin-top:24px;font-size:44px;font-weight:700;line-height:1.1}
-.ncard .lbl{font-size:15px;font-weight:500;color:#2a2740}
+.ncard{position:relative;width:268px;height:304px;border-radius:24px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.4) 100%);overflow:hidden;text-align:center}
+.ncard .num{margin-top:24px;font-size:40px;font-weight:700;line-height:44px;color:#14121f}
+.ncard .lbl{font-size:14px;font-weight:400;line-height:19px;color:#14121f}
 .globe{position:absolute;left:58px;top:128px;width:152px;height:152px;object-fit:contain}
-.avs{position:absolute;left:50%;top:188px;transform:translateX(-50%);display:flex}
-.avs img,.avs b{width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-right:-2px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-.avs b{background:var(--purple);color:#fff;font-size:20px;display:grid;place-items:center;margin:0}
+.avs{position:absolute;left:38px;top:188px;display:flex}
+.avs img,.avs b{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 8px 16px rgba(0,0,0,.22)}
+.avs b{background:var(--purple);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;font-style:normal}
 .tiles{position:absolute;left:0;right:0;top:112px;bottom:0;overflow:hidden}
 .tiles div{position:absolute;width:82px}
 .tiles img{display:block;width:82px;border-radius:8px;margin-bottom:6px;box-shadow:0 2px 6px rgba(0,0,0,.16);object-fit:cover}
 
-/* dotted backgrounds (variant 4): behind the strip, a halo behind the 220M+ card, and purple dots inside number cards */
-.marquee{position:relative}
-.marquee::before{content:"";position:absolute;left:0;right:0;top:0;height:440px;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.2px,transparent 1.7px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 72%,transparent 100%),linear-gradient(180deg,transparent 0,#000 28%,#000 72%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 72%,transparent 100%),linear-gradient(180deg,transparent 0,#000 28%,#000 72%,transparent 100%);mask-composite:intersect}
-.track{position:relative;z-index:1}
-.halo::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(circle,rgba(255,255,255,.7) 1.3px,transparent 1.8px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%),linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%),linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-composite:intersect}
+/* dots only on the number cards (as in the Figma version) */
 .ncard::before{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;
-  background-image:radial-gradient(circle,rgba(91,33,201,.3) 1.2px,transparent 1.7px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0,#000 30%,#000 70%,rgba(0,0,0,.2) 100%),linear-gradient(180deg,rgba(0,0,0,.2) 0,#000 30%,#000 70%,rgba(0,0,0,.2) 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0,#000 30%,#000 70%,rgba(0,0,0,.2) 100%),linear-gradient(180deg,rgba(0,0,0,.2) 0,#000 30%,#000 70%,rgba(0,0,0,.2) 100%);mask-composite:intersect}
+  background-image:radial-gradient(circle,rgba(91,33,201,.32) 1.1px,transparent 1.5px);background-size:18px 18px;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.15) 0,#000 28%,#000 72%,rgba(0,0,0,.15) 100%),linear-gradient(180deg,rgba(0,0,0,.15) 0,#000 28%,#000 72%,rgba(0,0,0,.15) 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,rgba(0,0,0,.15) 0,#000 28%,#000 72%,rgba(0,0,0,.15) 100%),linear-gradient(180deg,rgba(0,0,0,.15) 0,#000 28%,#000 72%,rgba(0,0,0,.15) 100%);mask-composite:intersect}
 .ncard .num,.ncard .lbl{position:relative;z-index:1}
 .note{padding:28px 20px 40px;text-align:center;font-size:13px;color:var(--gray)}
 @media (prefers-reduced-motion:reduce){.btn.primary::after{animation:none}}
@@ -108,7 +98,7 @@ h1{margin-top:54px;text-align:center;color:#fff;font-weight:600;font-size:clamp(
     <article class="item" style="width:260px"><div class="shot"><img src="bg.jpg" alt=""></div><p class="cap">Фото та ШІ-інструменти</p>
       <div class="pop"><h3>Інструменти для фото та ШІ</h3><div class="chips"><span>Видалення фону</span><span>Покращення зображення</span><span>ШІ-фоторедактор</span><span>Генератор фону</span><span>Прибрати зайве</span><span>Фільтри й ефекти</span></div><a href="#">Усі інструменти для фото →</a></div></article>
 
-    <article class="item halo"><div class="ncard"><div class="num">220M+</div><div class="lbl">користувачів щомісяця</div>
+    <article class="item"><div class="ncard"><div class="num">220M+</div><div class="lbl">користувачів щомісяця</div>
       <img class="globe" src="globe.png" alt="">
       <div class="avs"><img src="face1.jpg" alt=""><img src="face2.jpg" alt=""><img src="face3.jpg" alt=""><img src="face4.jpg" alt=""><img src="face5.jpg" alt=""><b>+</b></div></div></article>
 
