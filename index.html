@@ -34,11 +34,14 @@ h1{margin-top:54px;text-align:center;color:#fff;font-weight:600;font-size:clamp(
 .btn.dark:hover{background:#2e2850;box-shadow:0 8px 22px rgba(46,40,80,.4)}
 
 /* marquee */
-.marquee{margin-top:56px;height:640px;overflow:hidden;
+.marquee{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:56px;height:640px;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
-.track{display:flex;align-items:center;width:max-content;height:330px;margin-left:150px;animation:scroll 70s linear infinite}
-@keyframes scroll{to{transform:translateX(-50%)}}
+.track{display:flex;align-items:center;width:max-content;height:330px;margin-left:150px;will-change:transform}
+.marquee img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+.marquee.drag{cursor:grabbing}
+.marquee.drag .item:hover .pop{opacity:0}
+.marquee.drag .item:hover .shot{transform:none}
 .item{position:relative;margin-right:40px;flex:none;text-align:center}
 .item .shot{border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(40,20,120,.28);transition:transform .25s ease,box-shadow .25s ease;background:#fff}
 .item .shot img{display:block;width:100%;height:auto}
@@ -66,7 +69,7 @@ h1{margin-top:54px;text-align:center;color:#fff;font-weight:600;font-size:clamp(
 .tiles div{position:absolute;width:82px}
 .tiles img{display:block;width:82px;border-radius:8px;margin-bottom:6px;box-shadow:0 2px 6px rgba(0,0,0,.16);object-fit:cover}
 .note{padding:28px 20px 40px;text-align:center;font-size:13px;color:var(--gray)}
-@media (prefers-reduced-motion:reduce){.track{animation:none}.btn.primary::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.btn.primary::after{animation:none}}
 </style>
 </head>
 <body>
@@ -116,8 +119,45 @@ h1{margin-top:54px;text-align:center;color:#fff;font-weight:600;font-size:clamp(
 </section>
 <p class="note">Навчальний концепт гіпотези для головного екрана Canva. Логотип, скріншоти й цифри (220M+, 30B+) належать Canva; фото людей і шаблони взято з бібліотек Magnific/Freepik та сервісу Canva. Це не офіційна сторінка Canva.</p>
 <script>
-const t=document.getElementById('track');
-[...t.children].forEach(c=>t.appendChild(c.cloneNode(true)));
+(function(){
+  const marquee=document.querySelector('.marquee'),track=document.getElementById('track');
+  [...track.children].forEach(c=>track.appendChild(c.cloneNode(true)));
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BASE=reduce?0:-34;               // px per second, calm auto-scroll
+  let x=0,v=BASE,dragging=false,lastX=0,lastT=0,moved=0,prev=performance.now();
+  const half=()=>track.offsetWidth/2;
+  const wrap=()=>{const h=half();if(!h)return;while(x<=-h)x+=h;while(x>0)x-=h;};
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  function frame(t){
+    const dt=Math.min(.05,(t-prev)/1000);prev=t;
+    if(!dragging){
+      v+=(BASE-v)*Math.min(1,dt*1.6);    // inertia decays back to the calm speed
+      x+=v*dt;wrap();
+      track.style.transform='translate3d('+x+'px,0,0)';
+    }
+    requestAnimationFrame(frame);
+  }
+  marquee.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    dragging=true;moved=0;lastX=e.clientX;lastT=performance.now();v=0;
+    marquee.classList.add('drag');marquee.setPointerCapture(e.pointerId);
+  });
+  marquee.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const now=performance.now(),dx=e.clientX-lastX,dtm=Math.max(1,now-lastT);
+    moved+=Math.abs(dx);x+=dx;wrap();
+    track.style.transform='translate3d('+x+'px,0,0)';
+    v=clamp(0.6*v+0.4*(dx/dtm*1000),-3000,3000);   // smoothed throw speed
+    lastX=e.clientX;lastT=now;
+  });
+  const end=e=>{if(!dragging)return;dragging=false;marquee.classList.remove('drag');prev=performance.now();};
+  marquee.addEventListener('pointerup',end);marquee.addEventListener('pointercancel',end);
+  marquee.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
+  marquee.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x-=e.deltaX;wrap();v=clamp(v-e.deltaX*6,-3000,3000);}
+  },{passive:false});
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
